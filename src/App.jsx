@@ -3,10 +3,7 @@ import { PostProvider } from "./context/PostContext"
 import { UserProvider } from "./context/userContext"
 import { useTheme } from "./context/ThemeContext"
 
-//import { useState } from 'react'
-//import './App.css'
 import Header from "./components/Header"
-//import ProfileCard from "./components/ProfileCard"
 import Home from "./pages/Home"
 import Profile from "./pages/Profile"
 import Settings from "./pages/Settings"
@@ -15,14 +12,13 @@ import WeatherPsge from "./pages/WeatherPage"
 import CurrencyPage from "./pages/CurrencyPage"
 
 function App() {
-  // const [count, setCount] = useState(0)
+  const { theme } = useTheme();
 
-  const {theme} = useTheme();
   return (
-    <div className={`app theme-${theme}`}>
-      <Header />
-      <main>
-        <UserProvider>
+    <UserProvider>
+      <div className={`app theme-${theme}`}>
+        <Header />
+        <main>
           <PostProvider>
             <Routes>
               <Route path="/" element={<Home />} />
@@ -33,9 +29,9 @@ function App() {
               <Route path="/currency" element={<CurrencyPage />} />
             </Routes>
           </PostProvider>
-        </UserProvider>
-      </main>
-    </div>
+        </main>
+      </div>
+    </UserProvider>
   )
 }
 

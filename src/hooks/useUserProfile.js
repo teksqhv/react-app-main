@@ -5,7 +5,15 @@ function useUserProfile() {
         userName,
         setUserName,
         avatar,
-        setAvatar
+        setAvatar,
+        email,
+        setEmail,
+        phone,
+        setPhone,
+        bio,
+        setBio,
+        birthDate,
+        setBirthDate
     } = useUser();
 
     function updateName(newName) {
@@ -16,13 +24,37 @@ function useUserProfile() {
         setAvatar(null);
     }
 
+    function updateEmail(newEmail) {
+        setEmail(newEmail);
+    }
+
+    function updatePhone(newPhone) {
+        setPhone(newPhone);
+    }
+
+    function updateBio(newBio) {
+        setBio(newBio);
+    }
+
+    function updateBirthDate(newDate) {
+        setBirthDate(newDate);
+    }
+
     return {
         userName,
         avatar,
+        email,
+        phone,
+        bio,
+        birthDate,
         updateName,
         setAvatar,
-        removeAvatar
-    }
+        removeAvatar,
+        updateEmail,
+        updatePhone,
+        updateBio,
+        updateBirthDate
+    };
 }
 
 export default useUserProfile;

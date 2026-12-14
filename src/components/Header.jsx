@@ -6,7 +6,7 @@ function Header() {
 
     return (
         <header className="header">
-            <h1>SOCIAL NETWORK</h1>
+            <h1>ReactProject<span>Katusha</span></h1>
             <p>for communicate</p>
             <nav>
                 <Link className="nav-link" to="/">Главная</Link>

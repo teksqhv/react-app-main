@@ -1,5 +1,4 @@
 import { useRef, useState } from "react";
-// import { useUser } from "../context/UserContext";
 import useUserProfile from "../hooks/useUserProfile";
 
 function Settings() {
@@ -7,8 +6,16 @@ function Settings() {
         userName,
         updateName,
         avatar,
-        setAvatar, 
-        removeAvatar
+        setAvatar,
+        removeAvatar,
+        email,
+        updateEmail,
+        phone,
+        updatePhone,
+        bio,
+        updateBio,
+        birthDate,
+        updateBirthDate
     } = useUserProfile();
 
     const [error, setError] = useState("");
@@ -95,13 +102,64 @@ function Settings() {
                 <label htmlFor="userName">
                     Имя пользователя
                 </label>
-
                 <input
                     id="userName"
                     type="text"
                     value={userName}
                     onChange={(event) =>
                         updateName(event.target.value)
+                    }
+                />
+            </div>
+
+            <div className="settings-field">
+                <label htmlFor="email">Email</label>
+                <input
+                    id="email"
+                    type="email"
+                    placeholder="email@example.com"
+                    value={email}
+                    onChange={(event) =>
+                        updateEmail(event.target.value)
+                    }
+                />
+            </div>
+
+            <div className="settings-field">
+                <label htmlFor="phone">Номер телефона</label>
+                <input
+                    id="phone"
+                    type="tel"
+                    placeholder="+7"
+                    value={phone}
+                    onChange={(event) =>
+                        updatePhone(event.target.value)
+                    }
+                />
+            </div>
+
+            <div className="settings-field">
+                <label htmlFor="birthDate">Дата рождения</label>
+                <input
+                    id="birthDate"
+                    type="date"
+                    value={birthDate}
+                    onChange={(event) =>
+                        updateBirthDate(event.target.value)
+                    }
+                />
+            </div>
+
+            <div className="settings-bio">
+                <h2>О себе</h2>
+                <label htmlFor="bio">Расскажи о себе</label>
+                <textarea
+                    id="bio"
+                    rows="5"
+                    placeholder="Например: учу React, люблю фронтенд и делаю крутые проекты..."
+                    value={bio}
+                    onChange={(event) =>
+                        updateBio(event.target.value)
                     }
                 />
             </div>

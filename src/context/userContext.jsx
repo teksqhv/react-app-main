@@ -9,11 +9,31 @@ const UserContext = createContext(null);
 
 export function UserProvider({ children }) {
     const [userName, setUserName] = useState(() => {
-        return localStorage.getItem("userName") || "Виктор";
+        const savedName = localStorage.getItem("userName");
+        if (!savedName || savedName === "Виктор" || savedName === "Viktor") {
+            return "Катя";
+        }
+        return savedName;
     });
 
     const [avatar, setAvatar] = useState(() => {
         return localStorage.getItem("avatar") || "";
+    });
+
+    const [email, setEmail] = useState(() => {
+        return localStorage.getItem("email") || "";
+    });
+
+    const [phone, setPhone] = useState(() => {
+        return localStorage.getItem("phone") || "";
+    });
+
+    const [bio, setBio] = useState(() => {
+        return localStorage.getItem("bio") || "";
+    });
+
+    const [birthDate, setBirthDate] = useState(() => {
+        return localStorage.getItem("birthDate") || "";
     });
 
     useEffect(() => {
@@ -32,13 +52,37 @@ export function UserProvider({ children }) {
         }
     }, [avatar]);
 
+    useEffect(() => {
+        localStorage.setItem("email", email);
+    }, [email]);
+
+    useEffect(() => {
+        localStorage.setItem("phone", phone);
+    }, [phone]);
+
+    useEffect(() => {
+        localStorage.setItem("bio", bio);
+    }, [bio]);
+
+    useEffect(() => {
+        localStorage.setItem("birthDate", birthDate);
+    }, [birthDate]);
+
     return (
         <UserContext.Provider
             value={{
                 userName,
                 setUserName,
                 avatar,
-                setAvatar
+                setAvatar,
+                email,
+                setEmail,
+                phone,
+                setPhone,
+                bio,
+                setBio,
+                birthDate,
+                setBirthDate
             }}
         >
             {children}

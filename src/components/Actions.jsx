@@ -1,18 +1,44 @@
-import { useState } from "react";
-function Actions() {
-    const [likes, setLikes] = useState(0);
-    const [reposts, setReposts] = useState(0);
+import { usePosts } from "../context/PostContext";
+
+function Actions({
+    id,
+    likes = 0,
+    liked = false,
+    reposts = 0,
+    reposted = false,
+}) {
+    const { toggleLike, toggleRepost } = usePosts();
+
+    function handleLike() {
+        if (toggleLike && id !== undefined) {
+            toggleLike(id);
+        }
+    }
+
+    function handleRepost() {
+        if (toggleRepost && id !== undefined) {
+            toggleRepost(id);
+        }
+    }
 
     return (
         <div className="actions">
-            <button onClick={() => setLikes(likes + 1)}>
-                &#10084;{likes}
+            <button
+                type="button"
+                className={`action-btn like-btn${liked ? " active" : ""}`}
+                onClick={handleLike}
+            >
+                &#10084; {likes}
             </button>
-            <button onClick={() => setReposts(reposts + 1)}>
+            <button
+                type="button"
+                className={`action-btn repost-btn${reposted ? " active" : ""}`}
+                onClick={handleRepost}
+            >
                 🔁 {reposts}
             </button>
         </div>
-    )
+    );
 }
 
 export default Actions;
