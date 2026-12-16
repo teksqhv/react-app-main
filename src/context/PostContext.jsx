@@ -12,12 +12,12 @@ export function PostProvider({ children }) {
         const savedPosts = localStorage.getItem("posts");
         if (savedPosts) {
             const parsed = JSON.parse(savedPosts);
-            // Подстраховка: если в старых постах нет полей лайков/репостов — добавим
             return parsed.map((post) => ({
                 likes: 0,
                 liked: false,
                 reposts: 0,
                 reposted: false,
+                pinned: false,
                 ...post,
             }));
         }
@@ -31,6 +31,7 @@ export function PostProvider({ children }) {
                 liked: false,
                 reposts: 0,
                 reposted: false,
+                pinned: false,
             },
         ];
     });
@@ -74,9 +75,21 @@ export function PostProvider({ children }) {
         );
     }
 
+    function togglePin(id) {
+        setPosts((prevPosts) =>
+            prevPosts.map((post) => {
+                if (post.id !== id) return post;
+                return {
+                    ...post,
+                    pinned: !post.pinned,
+                };
+            })
+        );
+    }
+
     return (
         <PostContext.Provider
-            value={{ posts, setPosts, toggleLike, toggleRepost }}
+            value={{ posts, setPosts, toggleLike, toggleRepost, togglePin }}
         >
             {children}
         </PostContext.Provider>

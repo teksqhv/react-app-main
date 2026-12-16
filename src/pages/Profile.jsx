@@ -1,15 +1,16 @@
+import { useState } from "react";
 import ProfileCard from "../components/ProfileCard";
 import Post from "../components/Post";
 import { usePosts } from "../context/PostContext";
 import { useUser } from "../context/userContext";
-import { useState } from "react";
 
 function Profile() {
     const { userName } = useUser();
-    const { posts, setPosts } = usePosts();
+    const { posts, setPosts, togglePin } = usePosts();
     const [title, setTitle] = useState("");
     const [text, setText] = useState("");
     const [error, setError] = useState("");
+    const [search, setSearch] = useState("");
 
     function addPost(event) {
         event.preventDefault();
@@ -28,6 +29,7 @@ function Profile() {
             liked: false,
             reposts: 0,
             reposted: false,
+            pinned: false,
         };
 
         setPosts([...posts, newPost]);
@@ -44,6 +46,15 @@ function Profile() {
         if (!window.confirm("Удалить все посты? Это действие необратимо.")) return;
         setPosts([]);
     }
+
+    const filteredPosts = posts.filter((post) =>
+        post.title.toLowerCase().includes(search.toLowerCase())
+    );
+
+    const sortedPosts = [...filteredPosts].sort((a, b) => {
+        if (Boolean(a.pinned) === Boolean(b.pinned)) return 0;
+        return a.pinned ? -1 : 1;
+    });
 
     return (
         <section>
@@ -78,8 +89,17 @@ function Profile() {
                     <button type="submit">Опубликовать</button>
                 </form>
 
-                {posts.length > 0 ? (
-                    posts.map((post) => (
+                <div className="search-box">
+                    <input
+                        type="search"
+                        placeholder="Поиск по заголовку..."
+                        value={search}
+                        onChange={(event) => setSearch(event.target.value)}
+                    />
+                </div>
+
+                {sortedPosts.length > 0 ? (
+                    sortedPosts.map((post) => (
                         <Post
                             key={post.id}
                             author={post.author}
@@ -90,11 +110,13 @@ function Profile() {
                             liked={post.liked}
                             reposts={post.reposts}
                             reposted={post.reposted}
+                            pinned={post.pinned}
+                            onTogglePin={togglePin}
                             onDelete={deletePost}
                         />
                     ))
                 ) : (
-                    <p>Опубликуйте свой первый пост</p>
+                    <p>Постов по запросу не найдено</p>
                 )}
             </div>
         </section>

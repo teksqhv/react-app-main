@@ -7,7 +7,7 @@ function Header() {
     return (
         <header className="header">
             <h1>ReactProject<span>Katusha</span></h1>
-            <p>for communicate</p>
+            <p>Social media na minimalkax</p>
             <nav>
                 <Link className="nav-link" to="/">Главная</Link>
                 <Link className="nav-link" to="/profile">Профиль</Link>
